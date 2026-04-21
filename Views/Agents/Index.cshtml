@@ -1,0 +1,41 @@
+@model IEnumerable<Exer4.Models.Agent>
+@{
+    ViewData["Title"] = "Quản Lý Đại Lý";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-success">🏢 Quản Lý Đại Lý</h2>
+    <a asp-action="Create" class="btn btn-success fw-bold shadow-sm">➕ Thêm Đại Lý Mới</a>
+</div>
+
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th class="ps-4">Tên Đại Lý</th>
+                    <th>Địa Chỉ</th>
+                    <th class="text-center">Số lượng đơn</th>
+                    <th class="text-center">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr class="align-middle">
+                        <td class="ps-4 fw-bold text-primary">@item.AgentName</td>
+                        <td>@item.Address</td>
+                        <td class="text-center">
+                            <span class="badge bg-success px-3 py-2 shadow-sm">@item.Orders.Count Đơn hàng</span>
+                        </td>
+                        <td class="text-center">
+                            <a asp-action="Edit" asp-route-id="@item.AgentId" class="btn btn-sm btn-outline-primary">Sửa</a>
+                            <a asp-action="Details" asp-route-id="@item.AgentId" class="btn btn-sm btn-info text-white">Xem</a>
+                            <a asp-action="Delete" asp-route-id="@item.AgentId" class="btn btn-sm btn-danger">Xóa</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

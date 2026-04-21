@@ -1,0 +1,64 @@
+@model Exer4.Models.Order
+@{
+    ViewData["Title"] = "Chi Tiết Đơn Hàng";
+}
+
+<div class="card shadow border-0 mt-4 rounded-4">
+    <div class="card-header bg-info text-white py-3">
+        <h4 class="mb-0 fw-bold">🔎 Chi Tiết Đơn Hàng #@Model.OrderId</h4>
+    </div>
+
+    <div class="card-body p-4 bg-light">
+        <dl class="row mb-4 bg-white p-4 rounded shadow-sm border">
+            <dt class="col-sm-3 text-muted fs-5">📅 Ngày lập đơn</dt>
+            <dd class="col-sm-9 fw-bold fs-5">@Model.OrderDate.ToString("dd/MM/yyyy HH:mm:ss")</dd>
+
+            <hr class="my-3 opacity-25" />
+
+            <dt class="col-sm-3 text-muted fs-5">🏢 Đại lý</dt>
+            <dd class="col-sm-9 fw-bold text-primary fs-5">
+                @Model.Agent.AgentName
+            </dd>
+        </dl>
+
+        <h5 class="fw-bold text-success mb-3">🛒 Danh sách sản phẩm đã đặt</h5>
+        <div class="table-responsive bg-white rounded shadow-sm border">
+            <table class="table table-bordered table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="text-center" width="50">STT</th>
+                        <th>Tên Sản Phẩm</th>
+                        <th class="text-center" width="120">Số Lượng</th>
+                        <th class="text-end" width="150">Đơn Giá</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.OrderDetails != null && Model.OrderDetails.Any())
+                    {
+                        int stt = 1;
+                        foreach (var detail in Model.OrderDetails)
+                        {
+                            <tr>
+                                <td class="text-center">@(stt++)</td>
+                                <td class="fw-bold">@detail.Item?.ItemName</td>
+                                <td class="text-center">@detail.Quantity</td>
+                                <td class="text-end">@detail.UnitAmount.ToString("N0")</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center text-muted fst-italic py-3">Đơn hàng này chưa có sản phẩm nào.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card-footer bg-white py-3">
+        <a asp-action="Edit" asp-route-id="@Model?.OrderId" class="btn btn-primary fw-bold px-4 shadow-sm">Chỉnh Sửa</a>
+        <a asp-action="Index" class="btn btn-secondary fw-bold px-4 shadow-sm ms-2">Quay Lại</a>
+    </div>
+</div>

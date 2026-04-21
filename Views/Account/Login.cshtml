@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "Đăng Nhập Hệ Thống";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h4 class="mb-0 fw-bold">🔒 Đăng Nhập Hệ Thống</h4>
+            </div>
+            <div class="card-body p-4 bg-light">
+
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert alert-danger fw-bold shadow-sm">
+                        @ViewBag.ErrorMessage
+                    </div>
+                }
+
+                <form asp-controller="Account" asp-action="Login" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-dark">Tài khoản</label>
+                        <input type="text" name="username" class="form-control" placeholder="Nhập admin..." required />
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-dark">Mật khẩu</label>
+                        <input type="password" name="password" class="form-control" placeholder="••••••••" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 fw-bold py-2 shadow-sm">
+                        ĐĂNG NHẬP
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

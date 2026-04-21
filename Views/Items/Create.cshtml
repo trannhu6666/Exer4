@@ -1,0 +1,41 @@
+@model Exer4.Models.Item
+@{
+    ViewData["Title"] = "Thêm Mới Sản Phẩm";
+}
+
+<div class="card shadow border-0 mt-4 rounded-4 col-md-8 mx-auto">
+    <div class="card-header bg-primary text-white py-3">
+        <h4 class="mb-0 fw-bold">➕ Thêm Mới Sản Phẩm</h4>
+    </div>
+
+    <div class="card-body p-4 bg-light">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="form-group mb-4">
+                <label asp-for="ItemName" class="control-label fw-bold text-secondary mb-1">Tên Sản Phẩm <span class="text-danger">*</span></label>
+                <input asp-for="ItemName" class="form-control shadow-sm border-primary" placeholder="Nhập tên sản phẩm..." />
+                <span asp-validation-for="ItemName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-4">
+                <label asp-for="Size" class="control-label fw-bold text-secondary mb-1">Kích Thước (Size)</label>
+                <input asp-for="Size" class="form-control shadow-sm" placeholder="Ví dụ: L, XL, 42, Nhỏ..." />
+                <span asp-validation-for="Size" class="text-danger"></span>
+            </div>
+
+            <hr class="my-4 opacity-25" />
+
+            <div class="d-flex justify-content-between">
+                <a class="btn btn-secondary fw-bold px-4 shadow-sm" asp-action="Index">Quay Lại</a>
+                <input type="submit" value="LƯU SẢN PHẨM" class="btn btn-primary fw-bold px-5 shadow-sm" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

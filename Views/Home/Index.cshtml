@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Trang Chủ";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h2 class="mb-0 fw-bold">🚀 HỆ THỐNG QUẢN LÝ BÁN HÀNG</h2>
+                </div>
+
+                <div class="card-body p-5 text-center bg-light">
+                    <h4 class="text-secondary mb-4">Chào mừng bạn đến với Bảng Điều Khiển (Exer 4)</h4>
+                    <p class="lead text-muted">
+                        Hệ thống được phát triển trên kiến trúc <b>ASP.NET Core MVC - Code First</b>.
+                    </p>
+
+                    <hr class="my-4 border-secondary opacity-25" />
+
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        <div class="d-flex justify-content-center gap-4 mt-4">
+                            <a class="btn btn-outline-primary btn-lg fw-bold shadow-sm px-4 py-3" asp-controller="Items" asp-action="Index">
+                                📦 Quản lý Sản Phẩm
+                            </a>
+                            <a class="btn btn-outline-success btn-lg fw-bold shadow-sm px-4 py-3" asp-controller="Agents" asp-action="Index">
+                                🏢 Quản lý Đại Lý
+                            </a>
+                            <a class="btn btn-outline-warning btn-lg fw-bold shadow-sm px-4 py-3 text-dark" asp-controller="Orders" asp-action="Index">
+                                🛒 Quản lý Đơn Hàng
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning d-inline-block shadow-sm mt-3 px-5 py-4 border-0 rounded-3">
+                            <h5 class="mb-3 fw-bold text-dark">🔒 Bạn chưa đăng nhập!</h5>
+                            <p class="mb-4 text-muted">Vui lòng đăng nhập để sử dụng các chức năng quản lý của hệ thống.</p>
+                            <a class="btn btn-primary fw-bold px-5 py-2 shadow" asp-controller="Account" asp-action="Login">
+                                ĐI TỚI TRANG ĐĂNG NHẬP
+                            </a>
+                        </div>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

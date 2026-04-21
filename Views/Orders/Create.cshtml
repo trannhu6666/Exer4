@@ -1,0 +1,93 @@
+@model Exer4.Models.Order
+@{
+    ViewData["Title"] = "Lập Đơn Hàng Mới";
+}
+
+<div class="card shadow border-0 rounded-4 mt-4">
+    <div class="card-header bg-primary text-white py-3">
+        <h4 class="mb-0 fw-bold">📦 Lập Đơn Hàng Mới</h4>
+    </div>
+    <div class="card-body p-4 bg-light">
+
+        <form asp-action="Create" id="orderForm">
+
+            <div class="row mb-4 bg-white p-3 rounded shadow-sm border">
+                <div class="col-md-6">
+                    <label class="fw-bold mb-2 text-primary">🏢 CHỌN ĐẠI LÝ LÊN ĐƠN</label>
+                    <select name="AgentId" class="form-select border-primary" asp-items="ViewBag.AgentId"></select>
+                </div>
+            </div>
+
+            <h5 class="fw-bold text-success mb-3">🛒 Danh sách Sản phẩm</h5>
+            <table class="table table-bordered bg-white shadow-sm" id="productTable">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Tên Sản phẩm</th>
+                        <th width="150">Số lượng</th>
+                        <th width="150">Đơn giá</th>
+                        <th width="100" class="text-center">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+
+            <button type="button" class="btn btn-outline-success fw-bold mb-4 shadow-sm" onclick="addRow()">
+                ➕ Thêm sản phẩm
+            </button>
+
+            <hr class="mb-4" />
+
+            <div class="d-flex justify-content-between">
+                <a class="btn btn-secondary px-4 fw-bold shadow-sm" asp-action="Index">Quay lại</a>
+                <button type="submit" class="btn btn-primary px-5 fw-bold shadow-sm">LƯU ĐƠN HÀNG</button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let rowIdx = 0;
+
+        // Hàm này sẽ tự động chạy 1 lần khi mở trang để có sẵn 1 dòng trắng
+        window.onload = function() {
+            addRow();
+        };
+
+        function addRow() {
+            // Biến [rowIdx] rất quan trọng, nó giúp C# hiểu đây là 1 List các OrderDetail
+            let row = `
+            <tr>
+                <td>
+                    <select name="details[${rowIdx}].ItemId" class="form-select border-success">
+                        @if (ViewBag.ItemId != null)
+                        {
+                                foreach (var i in (SelectList)ViewBag.ItemId)
+                                {
+                                        <option value="@i.Value">@i.Text</option>
+                                }
+                        }
+                        else
+                        {
+                                <option value="">-- Chưa có SP --</option>
+                        }
+                    </select>
+                </td>
+                <td>
+                    <input name="details[${rowIdx}].Quantity" type="number" class="form-control text-center fw-bold" value="1" min="1" />
+                </td>
+                <td>
+                    <input name="details[${rowIdx}].UnitAmount" type="number" class="form-control text-end text-danger fw-bold" value="0" />
+                </td>
+                <td class="text-center">
+                    <button type="button" class="btn btn-danger btn-sm fw-bold shadow-sm" onclick="this.closest('tr').remove()">Xóa</button>
+                </td>
+            </tr>`;
+
+            document.querySelector('#productTable tbody').insertAdjacentHTML('beforeend', row);
+            rowIdx++;
+        }
+    </script>
+}

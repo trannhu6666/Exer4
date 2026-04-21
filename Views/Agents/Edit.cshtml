@@ -1,0 +1,43 @@
+@model Exer4.Models.Agent
+@{
+    ViewData["Title"] = "Chỉnh Sửa Đại Lý";
+}
+
+<div class="card shadow border-0 mt-4 rounded-4 col-md-8 mx-auto">
+    <div class="card-header bg-primary text-white py-3">
+        <h4 class="mb-0 fw-bold">✏️ Chỉnh Sửa Đại Lý</h4>
+    </div>
+
+    <div class="card-body p-4 bg-light">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <input type="hidden" asp-for="AgentId" />
+
+            <div class="form-group mb-4">
+                <label asp-for="AgentName" class="control-label fw-bold text-secondary mb-1">Tên Đại Lý <span class="text-danger">*</span></label>
+                <input asp-for="AgentName" class="form-control shadow-sm border-primary" />
+                <span asp-validation-for="AgentName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-4">
+                <label asp-for="Address" class="control-label fw-bold text-secondary mb-1">Địa Chỉ</label>
+                <input asp-for="Address" class="form-control shadow-sm" />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+
+            <hr class="my-4 opacity-25" />
+
+            <div class="d-flex justify-content-between">
+                <a class="btn btn-secondary fw-bold px-4 shadow-sm" asp-action="Index">Quay Lại</a>
+                <input type="submit" value="CẬP NHẬT" class="btn btn-primary fw-bold px-5 shadow-sm" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
